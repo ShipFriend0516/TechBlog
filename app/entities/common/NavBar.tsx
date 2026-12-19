@@ -57,7 +57,8 @@ const NavBar = () => {
       >
         <div>
           <Link href={'/'} aria-label="ShipFriend TechBlog 홈" className="flex items-center gap-2 mr-2">
-            <Image src="/images/logo/contour.png" alt="" width={40} height={40} priority className="h-10 w-10 object-contain" />
+            <Image src="/images/logo/saturn-mascot-light.png" alt="" width={36} height={36} priority className="h-9 w-9 rounded-lg dark:hidden" />
+            <Image src="/images/logo/saturn-mascot.png" alt="" width={36} height={36} priority className="hidden h-9 w-9 rounded-lg dark:block" />
             <span className="font-bold">Jeongwoo Seo</span>
           </Link>
         </div>
