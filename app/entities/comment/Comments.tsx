@@ -16,9 +16,9 @@ const Comments = () => {
       <Giscus
         id="comments"
         repo="ShipFriend0516/TechBlog"
-        repoId="R_kgDOM4b8wQ="
+        repoId="R_kgDOM4b8wQ"
         category="Comments"
-        categoryId="DIC_kwDOM4b8wc4C7M4Y-hVS"
+        categoryId="DIC_kwDOM4b8wc4C7M4Y"
         mapping="pathname"
         reactionsEnabled="1"
         emitMetadata="0"
