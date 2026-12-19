@@ -45,7 +45,7 @@ const MessageActions = ({
   };
 
   return (
-    <div className="relative inline-flex items-center gap-1 whitespace-nowrap bg-surface/70 backdrop-blur-md rounded-full px-2 py-1 shadow-sm">
+    <div className="relative inline-flex items-center gap-1 whitespace-nowrap bg-overlay rounded-full px-2 py-1 shadow-glow-sm">
       {isPickerOpen ? (
         <>
           {ATELIER_EMOJIS.map((emoji) => (
@@ -53,7 +53,7 @@ const MessageActions = ({
               key={emoji}
               type="button"
               onClick={() => handleSelectEmoji(emoji)}
-              className="text-lg leading-none px-1.5 py-0.5 rounded-full hover:bg-accent/10 transition-colors"
+              className="text-lg leading-none px-1.5 py-0.5 rounded-full hover:bg-accent-subtle transition-colors"
               aria-label={`${emoji} 반응 추가`}
             >
               {emoji}

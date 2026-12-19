@@ -25,10 +25,10 @@ const ReactionBar = ({ reactions, onToggle }: ReactionBarProps) => {
           <button
             type="button"
             onClick={() => onToggle(r.emoji as AtelierEmoji)}
-            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs transition-colors ${
+            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs transition-colors ${
  r.hasReacted
- ? 'border-accent/40 bg-accent/10 text-accent'
- : 'border-hairline text-fg-soft hover:border-accent/40'
+ ? 'bg-accent-subtle text-accent'
+ : 'bg-raised text-fg-soft hover:text-fg'
  }`}
             aria-label={`${r.emoji} ${r.count}개 반응`}
           >
@@ -61,7 +61,7 @@ const ReactionBar = ({ reactions, onToggle }: ReactionBarProps) => {
               </div>
               {/* 말풍선 꼬리 */}
               <div className="flex justify-center">
-                <div className="w-2 h-2 bg-overlay border-r border-b rotate-45 -mt-1" />
+                <div className="w-2 h-2 bg-overlay rotate-45 -mt-1" />
               </div>
             </div>
           )}

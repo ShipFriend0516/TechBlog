@@ -48,7 +48,7 @@ const SkeletonBubble = ({
 };
 
 const ChatFeedSkeleton = () => (
-  <div className="flex flex-col gap-4 h-full overflow-hidden border rounded-2xl p-4">
+  <div className="flex flex-col gap-4 h-full overflow-hidden rounded-card bg-surface/60 backdrop-blur-sm p-4">
     {SKELETON_ITEMS.map((item, i) => (
       <SkeletonBubble key={i} mine={item.mine} widths={item.widths} />
     ))}

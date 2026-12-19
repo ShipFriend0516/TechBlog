@@ -7,6 +7,7 @@ import MessageInput from '@/app/entities/atelier/MessageInput';
 import NicknameGate from '@/app/entities/atelier/NicknameGate';
 import useAtelierAuthor from '@/app/hooks/atelier/useAtelierAuthor';
 import useToast from '@/app/hooks/useToast';
+import useThemeStore from '@/app/stores/useThemeStore';
 import {
   AtelierMessage,
   GetThreadResponse,
@@ -36,6 +37,7 @@ const ThreadPanel = ({
   const [isLoading, setIsLoading] = useState(true);
   const [isGateOpen, setIsGateOpen] = useState(false);
   const toast = useToast();
+  const theme = useThemeStore((state) => state.theme);
   const author = useAtelierAuthor();
 
   useEffect(() => {
@@ -100,13 +102,13 @@ const ThreadPanel = ({
   };
 
   return (
-    <div className="ml-4 mt-1 w-[90%] rounded-xl bg-surface/60 backdrop-blur-sm p-3 flex flex-col gap-2">
+    <div className="ml-4 mt-1 w-[90%] rounded-xl bg-raised/60 p-3 flex flex-col gap-2">
       <div className="flex items-center justify-between">
-        <span className="text-xs text-fg-soft">답글</span>
+        <span className="text-xs font-medium text-fg-muted">답글</span>
         <button
           type="button"
           onClick={handleClose}
-          className="text-xs text-fg-soft hover:text-accent"
+          className="text-xs text-fg-muted hover:text-fg transition-colors"
         >
           닫기
         </button>
@@ -122,16 +124,16 @@ const ThreadPanel = ({
             <div key={i} className={`flex flex-col gap-0.5 ${item.mine ? 'items-end' : 'items-start'}`}>
               {!item.mine && (
                 <div className="flex items-center gap-1 ml-0.5">
-                  <div className="w-3 h-3 rounded-full bg-raised animate-pulse" />
-                  <div className="w-10 h-2 rounded bg-raised animate-pulse" />
+                  <div className="w-3 h-3 rounded-full bg-surface animate-pulse" />
+                  <div className="w-10 h-2 rounded bg-surface animate-pulse" />
                 </div>
               )}
-              <div className={`h-7 ${item.w} rounded-xl bg-raised animate-pulse`} />
+              <div className={`h-7 ${item.w} rounded-xl bg-surface animate-pulse`} />
             </div>
           ))}
         </div>
       ) : replies.length === 0 ? (
-        <p className="text-xs text-fg-soft">아직 답글이 없어요</p>
+        <p className="text-xs text-fg-muted">아직 답글이 없어요</p>
       ) : (
         <div className="flex flex-col gap-2">
           {replies.map((reply) => {
@@ -155,24 +157,24 @@ const ThreadPanel = ({
                       unoptimized
                     />
                   )}
-                  <span className="text-[10px] text-fg-soft">
+                  <span className="text-[10px] text-fg-muted">
                     {reply.author.nickname}
                   </span>
                 </div>
                 <div
                   className={`max-w-[85%] rounded-xl px-3 py-1.5 text-xs break-words ${
  reply.role === 'owner'
- ? 'bg-accent/80 text-on-accent'
- : 'bg-surface/80 text-fg'
+ ? 'bg-accent text-on-accent'
+ : 'bg-surface text-fg'
  }`}
                 >
                   {reply.isDeleted ? (
-                    <span className="italic text-fg-soft">[삭제된 메시지]</span>
+                    <span className="italic opacity-60">[삭제된 메시지]</span>
                   ) : (
                     <MarkdownPreview
                       source={reply.content}
                       style={{ background: 'transparent', color: 'inherit', fontSize: 'inherit' }}
-                      wrapperElement={{ 'data-color-mode': reply.role === 'owner' ? 'dark' : 'light' }}
+                      wrapperElement={{ 'data-color-mode': reply.role === 'owner' ? 'dark' : theme }}
                     />
                   )}
                 </div>

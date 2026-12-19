@@ -48,7 +48,7 @@ const NicknameGate = ({ onClose }: NicknameGateProps) => {
         <button
           type="button"
           onClick={handleGithubLogin}
-          className="inline-flex items-center justify-center gap-2 w-full rounded-xl border text-sm text-fg py-2 hover:bg-raised transition-colors"
+          className="inline-flex items-center justify-center gap-2 w-full rounded-xl bg-accent text-sm font-semibold text-on-accent py-2.5 hover:bg-accent-strong hover:shadow-glow-sm transition-all"
         >
           <FaGithub />
           GitHub으로 로그인
@@ -81,7 +81,7 @@ const NicknameGate = ({ onClose }: NicknameGateProps) => {
           <button
             type="button"
             onClick={handleClose}
-            className="w-full mt-2 text-xs text-fg-soft hover:underline"
+            className="w-full mt-2 text-xs text-fg-muted hover:text-fg transition-colors"
           >
             닫기
           </button>

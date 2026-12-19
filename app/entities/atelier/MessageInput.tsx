@@ -1,6 +1,7 @@
 'use client';
 import { KeyboardEvent, useRef, useState } from 'react';
 import { EFFECT_REGISTRY, AtelierEffect } from '@/app/lib/atelierEffects';
+import useThemeStore from '@/app/stores/useThemeStore';
 import MarkdownPreview from '@uiw/react-markdown-preview';
 
 const GUEST_MAX_LENGTH = 200;
@@ -23,6 +24,7 @@ const MessageInput = ({
   const [input, setInput] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [isPreviewing, setIsPreviewing] = useState(false);
+  const theme = useThemeStore((state) => state.theme);
   const isComposing = useRef(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -81,26 +83,22 @@ const MessageInput = ({
   return (
     <div className="flex flex-col gap-1">
       {/* 탭 */}
-      <div className="flex gap-1">
+      <div className="flex self-start p-1 bg-surface rounded-full">
         <button
           type="button"
           onClick={() => handleTabClick(false)}
-          className={`px-3 py-1 text-xs rounded-lg transition-colors ${
- !isPreviewing
- ? 'bg-accent text-on-accent'
- : 'text-fg-soft hover:text-fg'
- }`}
+          className={`px-3 py-1 text-xs rounded-full transition-colors ${
+            !isPreviewing ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg'
+          }`}
         >
           작성
         </button>
         <button
           type="button"
           onClick={() => handleTabClick(true)}
-          className={`px-3 py-1 text-xs rounded-lg transition-colors ${
- isPreviewing
- ? 'bg-accent text-on-accent'
- : 'text-fg-soft hover:text-fg'
- }`}
+          className={`px-3 py-1 text-xs rounded-full transition-colors ${
+            isPreviewing ? 'bg-raised text-fg' : 'text-fg-muted hover:text-fg'
+          }`}
         >
           미리보기
         </button>
@@ -119,15 +117,15 @@ const MessageInput = ({
       {/* 입력 영역 + 전송 버튼 */}
       <div className="flex gap-2 items-stretch">
         {isPreviewing ? (
-          <div className="flex-1 min-h-[4.75rem] rounded-xl border p-3 text-sm overflow-y-auto">
+          <div className="flex-1 min-h-[4.75rem] rounded-xl bg-raised p-3 text-sm text-fg overflow-y-auto">
             {input.trim() ? (
               <MarkdownPreview
                 source={input}
                 style={{ background: 'transparent', color: 'inherit', fontSize: 'inherit' }}
-                wrapperElement={{ 'data-color-mode': isAdmin ? 'dark' : 'light' }}
+                wrapperElement={{ 'data-color-mode': theme }}
               />
             ) : (
-              <span className="text-fg-soft">내용이 없어요</span>
+              <span className="text-fg-faint">내용이 없어요</span>
             )}
           </div>
         ) : (
@@ -139,11 +137,9 @@ const MessageInput = ({
             onCompositionEnd={handleCompositionEnd}
             onKeyDown={handleKeyDown}
             disabled={disabled}
-            className={`flex-1 resize-none rounded-xl border bg-transparent p-3 text-sm outline-none focus:ring-1 transition-all disabled:opacity-50 ${
- isOverLimit
- ? 'border-danger focus:ring-danger'
- : 'focus:ring-accent'
- }`}
+            className={`input-field flex-1 resize-none p-3 disabled:opacity-50 ${
+              isOverLimit ? 'ring-2 ring-danger focus:ring-danger' : ''
+            }`}
             rows={2}
             placeholder={placeholder ?? '생각을 던져보세요... (Enter)'}
           />
@@ -152,7 +148,7 @@ const MessageInput = ({
           type="button"
           onClick={handleSend}
           disabled={!input.trim() || disabled || isSending || isOverLimit}
-          className="px-4 rounded-xl bg-accent text-on-accent text-sm font-medium hover:opacity-90 disabled:opacity-30 transition-opacity"
+          className="px-4 rounded-xl bg-accent text-on-accent text-sm font-semibold transition-all hover:bg-accent-strong hover:shadow-glow-sm disabled:opacity-30 disabled:hover:bg-accent disabled:hover:shadow-none"
         >
           {isSending ? (
             <span className="inline-block w-4 h-4 border-2 border-on-accent/40 border-t-on-accent rounded-full animate-spin" />

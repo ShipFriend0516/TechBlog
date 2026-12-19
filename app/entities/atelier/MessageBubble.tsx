@@ -9,6 +9,7 @@ import ThreadPanel from '@/app/entities/atelier/ThreadPanel';
 import DeleteModal from '@/app/entities/common/Modal/DeleteModal';
 import OgLinkCard from '@/app/entities/post/detail/OgLinkCard';
 import { EFFECT_REGISTRY } from '@/app/lib/atelierEffects';
+import useThemeStore from '@/app/stores/useThemeStore';
 import { AtelierEmoji, AtelierMessage } from '@/app/types/Atelier';
 import MarkdownPreview from '@uiw/react-markdown-preview';
 import EffectOverlay from './EffectOverlay';
@@ -98,6 +99,7 @@ const MessageBubble = ({
   onBlock,
   onReplySent,
 }: MessageBubbleProps) => {
+  const theme = useThemeStore((state) => state.theme);
   const [isThreadOpen, setIsThreadOpen] = useState(false);
   const [isEmojiPickerOpen, setIsEmojiPickerOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -174,8 +176,8 @@ const MessageBubble = ({
 
   // 버블 자체 스타일 — 소유자 여부에 따라 색을 분리
   const bubbleCls = isOwner
-    ? 'rounded-2xl rounded-tr-sm bg-accent/80 backdrop-blur-sm text-on-accent shadow-md'
-    : 'rounded-2xl rounded-tl-sm bg-surface/60 backdrop-blur-sm text-fg shadow-sm';
+    ? 'rounded-2xl rounded-tr-sm bg-accent text-on-accent shadow-glow-sm'
+    : 'rounded-2xl rounded-tl-sm bg-raised text-fg';
 
   return (
     <div
@@ -211,10 +213,10 @@ const MessageBubble = ({
               {nickname}
             </a>
           ) : (
-            <span className="text-xs text-fg-soft">{nickname}</span>
+            <span className="text-xs text-fg-muted">{nickname}</span>
           )}
           {isOwner && (
-            <span className="text-[10px] text-accent border border-accent/40 rounded-full px-1">
+            <span className="rounded-full bg-accent/10 px-1.5 text-[10px] font-medium text-accent">
               주인
             </span>
           )}
@@ -229,7 +231,7 @@ const MessageBubble = ({
         <div className="max-w-[75%] relative pt-8 -mt-8">
           {isAdmin && !message.isPublic && (
             <PiEyeSlash
-              className={`absolute top-1/2 translate-y-1/2 text-fg-soft ${isMine ? '-left-5' : '-right-5'}`}
+              className={`absolute top-1/2 translate-y-1/2 text-fg-muted ${isMine ? '-left-5' : '-right-5'}`}
               size={14}
               title="비공개"
             />
@@ -239,26 +241,26 @@ const MessageBubble = ({
               className={`${bubbleCls} ${message.effect ? EFFECT_REGISTRY[message.effect]?.ringClass ?? '' : ''} px-4 py-2.5 text-sm leading-relaxed break-words`}
             >
               {message.isDeleted ? (
-                <span className="italic text-fg-soft">[삭제된 메시지]</span>
+                <span className="italic opacity-60">[삭제된 메시지]</span>
               ) : isEditing ? (
                 <div className="flex flex-col gap-2">
                   <textarea
                     value={editContent}
                     onChange={(e) => setEditContent(e.target.value)}
-                    className="w-full min-h-[80px] p-2 rounded bg-surface/80 text-fg resize-none focus:outline-none focus:ring-2 focus:ring-accent/50"
+                    className="input-field w-full min-h-[80px] p-2 resize-none"
                   />
                   <div className="flex gap-2 justify-end">
                     <button
                       type="button"
                       onClick={handleCancelEdit}
-                      className="text-xs px-3 py-1 rounded border hover:bg-raised transition-colors"
+                      className="text-xs px-3 py-1 rounded-lg bg-surface text-fg hover:bg-overlay transition-colors"
                     >
                       취소
                     </button>
                     <button
                       type="button"
                       onClick={handleSaveEdit}
-                      className="text-xs px-3 py-1 rounded bg-accent text-on-accent hover:bg-accent/90 transition-colors"
+                      className="text-xs px-3 py-1 rounded-lg bg-accent text-on-accent hover:bg-accent-strong transition-colors"
                     >
                       저장
                     </button>
@@ -274,7 +276,7 @@ const MessageBubble = ({
                       fontSize: 'inherit',
                     }}
                     wrapperElement={{
-                      'data-color-mode': isOwner ? 'dark' : 'light',
+                      'data-color-mode': isOwner ? 'dark' : theme,
                     }}
                     components={{
                       // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -335,10 +337,10 @@ const MessageBubble = ({
       )}
 
       {(showTime || message.isEdited) && (
-        <span className="text-xs text-fg-soft px-1">
+        <span className="text-xs text-fg-muted px-1">
           {showTime && formatTime(message.createdAt)}
           {message.isEdited && (
-            <span className="text-[10px] text-fg-soft italic ml-1">(수정됨)</span>
+            <span className="text-[10px] text-fg-faint italic ml-1">(수정됨)</span>
           )}
         </span>
       )}
