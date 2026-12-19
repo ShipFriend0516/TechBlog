@@ -1,5 +1,4 @@
 // GET /api/posts - 모든 글 조회 (페이지네이션 지원)
-import { QuerySelector } from 'mongoose';
 import { getAdminSession } from '@/app/lib/authz';
 import dbConnect from '@/app/lib/dbConnect';
 import { getThumbnailInMarkdown } from '@/app/lib/utils/parse';
@@ -52,20 +51,20 @@ export async function GET(req: Request) {
                 $or: [{ isPrivate: false }, { isPrivate: { $exists: false } }],
               },
             ]),
-      ],
+      ] as Record<string, unknown>[],
     };
 
     if (seriesId) {
-      (searchConditions.$and as QuerySelector<string>[]).push({
+      searchConditions.$and.push({
         seriesId: seriesId._id,
-      } as QuerySelector<string>);
+      });
     }
 
     // 태그 필터
     if (tagParam) {
-      (searchConditions.$and as QuerySelector<string>[]).push({
+      searchConditions.$and.push({
         tags: tagParam,
-      } as QuerySelector<string>);
+      });
     }
 
     // 검색 조건을 만족하는 총 문서 수 계산

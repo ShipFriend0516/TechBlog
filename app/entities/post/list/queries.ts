@@ -1,4 +1,3 @@
-import { QuerySelector } from 'mongoose';
 import dbConnect from '@/app/lib/dbConnect';
 import PostModel from '@/app/models/Post';
 import SeriesModel from '@/app/models/Series';
@@ -56,20 +55,20 @@ const getPostList = async (params: GetPostListParams): Promise<GetPostListResult
               $or: [{ isPrivate: false }, { isPrivate: { $exists: false } }],
             },
           ]),
-    ],
+    ] as Record<string, unknown>[],
   };
 
   if (seriesId) {
-    (searchConditions.$and as QuerySelector<string>[]).push({
+    searchConditions.$and.push({
       seriesId: seriesId._id,
-    } as QuerySelector<string>);
+    });
   }
 
   // 태그 필터
   if (tagParam) {
-    (searchConditions.$and as QuerySelector<string>[]).push({
+    searchConditions.$and.push({
       tags: tagParam,
-    } as QuerySelector<string>);
+    });
   }
 
   // 검색 조건을 만족하는 총 문서 수 계산
