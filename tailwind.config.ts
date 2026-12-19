@@ -142,10 +142,6 @@ const config: Config = {
           '0%': { transform: 'translateX(-16px)', opacity: '0' },
           '100%': { transform: 'translateX(0)', opacity: '1' },
         },
-        atelierIn: {
-          '0%': { transform: 'scale(0.75)', opacity: '0' },
-          '100%': { transform: 'scale(1)', opacity: '1' },
-        },
         float: {
           '0%': {
             transform: 'translateY(0) scale(0)',
@@ -250,7 +246,6 @@ const config: Config = {
           'bubbleInRight 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) both',
         bubbleInLeft:
           'bubbleInLeft 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) both',
-        atelierIn: 'atelierIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
         bubblePop: 'bubblePop 0.5s ease-in forwards',
         sparkleFloat: 'sparkleFloat var(--sd, 1.2s) ease-out var(--delay, 0s) infinite',
         sparklePulse: 'sparklePulse 1.5s ease-in-out infinite',

@@ -1,4 +1,5 @@
 'use client';
+import { Cormorant_Garamond } from 'next/font/google';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -12,6 +13,13 @@ import { isActivePath, NAV_LINKS } from '@/app/lib/constants/navigation';
 
 const TRANSPARENT_PATHS = ['/atelier'];
 
+// Atelier 에서는 이름 자리에 페이지 타이틀을 둠
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: '300',
+  style: 'italic',
+});
+
 const NavBar = () => {
   const [isFixed, setIsFixed] = useState(false);
   const [sidebarOpenedAt, setSidebarOpenedAt] = useState<string | null>(null);
@@ -20,6 +28,7 @@ const NavBar = () => {
 
   const isTransparent = TRANSPARENT_PATHS.some((p) => pathname.startsWith(p));
   const isSidebarOpen = sidebarOpenedAt === pathname;
+  const isAtelier = pathname.startsWith('/atelier');
 
   useEffect(() => {
     // 콘텐츠가 투명한 내비 밑으로 들어가기 시작하면 바로 배경을 깖
@@ -53,55 +62,82 @@ const NavBar = () => {
     <nav>
       <div className={'h-16 w-full'} />
       <div
-        className={`${fixedStyle} fixed h-16 top-0 px-4 w-screen inline-flex items-center justify-center z-40 transition-colors duration-300`}
+        className={`${fixedStyle} fixed h-16 top-0 inset-x-0 z-40 transition-colors duration-300`}
       >
-        <div>
-          <Link href={'/'} aria-label="ShipFriend TechBlog 홈" className="flex items-center gap-2 mr-2">
-            <Image src="/images/logo/saturn-mascot-light.png" alt="" width={36} height={36} priority className="h-9 w-9 rounded-lg dark:hidden" />
-            <Image src="/images/logo/saturn-mascot.png" alt="" width={36} height={36} priority className="hidden h-9 w-9 rounded-lg dark:block" />
-            <span className="font-bold">Jeongwoo Seo</span>
-          </Link>
-        </div>
-        <ul
-          className={
-            'inline-flex max-w-5xl flex-grow justify-end gap-1.5 sm:gap-3 items-center'
-          }
-        >
-          {NAV_LINKS.map((link) => {
-            const isActive = isActivePath(pathname, link.href);
-            return (
-              <li key={link.href} className={'hidden sm:block'}>
-                <Link
-                  href={link.href}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`px-2 py-1 text-sm transition-colors ${
-                    isActive
-                      ? 'text-accent font-medium'
-                      : 'text-fg-soft hover:text-fg'
-                  }`}
+        {/* 본문 컨테이너(max-w-6xl px-4)와 좌우 끝선을 맞춤 */}
+        <div className="h-full max-w-6xl mx-auto px-4 flex items-center justify-between">
+          <div>
+            <Link
+              href={'/'}
+              aria-label="ShipFriend TechBlog 홈"
+              className="flex items-center gap-2 mr-2"
+            >
+              <Image
+                src="/images/logo/saturn-mascot-light.png"
+                alt=""
+                width={36}
+                height={36}
+                priority
+                className="h-9 w-9 rounded-lg dark:hidden"
+              />
+              <Image
+                src="/images/logo/saturn-mascot.png"
+                alt=""
+                width={36}
+                height={36}
+                priority
+                className="hidden h-9 w-9 rounded-lg dark:block"
+              />
+              {isAtelier ? (
+                <span
+                  className={`${cormorant.className} text-3xl font-light italic leading-none tracking-wide`}
                 >
-                  {link.label}
-                </Link>
-              </li>
-            );
-          })}
-          <li>
-            <IconButton
-              onClick={toggleTheme}
-              Icon={theme === 'light' ? IoSunnySharp : IoMoonSharp}
-              size={20}
-              aria-label="테마 변경 버튼"
-            />
-          </li>
-          <li className={'sm:hidden'}>
-            <IconButton
-              onClick={handleSidebarOpen}
-              Icon={HiOutlineBars3BottomRight}
-              size={20}
-              aria-label="메뉴 열기"
-            />
-          </li>
-        </ul>
+                  Atelier
+                </span>
+              ) : (
+                <span className="font-bold">Jeongwoo Seo</span>
+              )}
+            </Link>
+          </div>
+          <ul
+            className={'inline-flex justify-end gap-1.5 sm:gap-3 items-center'}
+          >
+            {NAV_LINKS.map((link) => {
+              const isActive = isActivePath(pathname, link.href);
+              return (
+                <li key={link.href} className={'hidden sm:block'}>
+                  <Link
+                    href={link.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`px-2 py-1 text-sm transition-colors ${
+                      isActive
+                        ? 'text-accent font-medium'
+                        : 'text-fg-soft hover:text-fg'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
+            <li>
+              <IconButton
+                onClick={toggleTheme}
+                Icon={theme === 'light' ? IoSunnySharp : IoMoonSharp}
+                size={20}
+                aria-label="테마 변경 버튼"
+              />
+            </li>
+            <li className={'sm:hidden'}>
+              <IconButton
+                onClick={handleSidebarOpen}
+                Icon={HiOutlineBars3BottomRight}
+                size={20}
+                aria-label="메뉴 열기"
+              />
+            </li>
+          </ul>
+        </div>
       </div>
 
       <NavSidebar isOpen={isSidebarOpen} onClose={handleSidebarClose} />

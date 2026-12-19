@@ -88,6 +88,11 @@ body {
   background: rgb(var(--accent) / 0.3);
 }
 
+/* 스크롤바 유무(예: 스크롤 없는 Atelier)와 관계없이 페이지 좌우 끝선을 고정 */
+html {
+  scrollbar-gutter: stable;
+}
+
 @keyframes atelierBg {
   0% {
     background-position: 0% 0%;
@@ -103,6 +108,11 @@ body {
 body.atelier-page {
   overflow: hidden;
   height: 100dvh;
+  background: transparent;
+}
+
+/* 배경은 html 에 깔아 스크롤바 자리(scrollbar-gutter)까지 이어지게 함 */
+html:has(body.atelier-page) {
   background:
     radial-gradient(
       70% 60% at 15% 0%,
